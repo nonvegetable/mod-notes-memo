@@ -12,6 +12,7 @@ import {
   createNote,
 } from './storage';
 import { getFromStore, setInStore } from './shared-store';
+import { reddit } from '@devvit/web/server';
 
 export const formRoutes = new Hono();
 
@@ -99,6 +100,15 @@ formRoutes.post('/add-mod-note-submit', async (c) => {
       // Save to storage
       await setInStore(key, serializeNotes(notes));
       console.log('SAVED: Note created:', newNote.id);
+
+      // Report the post so the note is visible to mods inline and in the modqueue.
+      // Best-effort: the note is already saved, so a failed report must not fail the request.
+      try {
+        const post = await reddit.getPostById(postId as `t3_${string}`);
+        await reddit.report(post, { reason: `📝 Mod note: ${content}`.slice(0, 100) });
+      } catch (reportError) {
+        console.error('Report flag failed (note still saved):', reportError);
+      }
       
       return c.json<UiResponse>(
         {

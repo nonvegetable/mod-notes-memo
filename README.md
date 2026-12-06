@@ -27,6 +27,7 @@ Moderators frequently approve edge-case posts that technically violate minor rul
 - **Mod-Only Visibility**: Notes never appear publicly or to post authors  
 - **Persistent Storage**: Notes survive refreshes and are reliably stored via Devvit Redis  
 - **Permission Enforcement**: Only moderators can view or create notes  
+- **Visible Flag**: Saving a note reports the post (`📝 Mod note: …`), so mods see it inline and in the modqueue. Approving/ignoring the report clears the flag; the note stays.  
 
 ### Future Features (v2+)
 
